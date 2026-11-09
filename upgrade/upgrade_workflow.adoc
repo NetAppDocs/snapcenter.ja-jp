@@ -19,8 +19,20 @@ image::../media/upgrade_workflow.gif[アップグレードワークフロー]
 
 
 
+[[recommended-upgrade-path]]
+== 推奨されるアップグレードパス
+
+NetAppは、サポートされている最新のSnapCenterバージョン6.2.3にアップグレードして、SnapCenterとの互換性と最適なパフォーマンスを確保することを推奨しています。
+
+
+CAUTION: 6.0より前のバージョン、または6.0からSnapCenter 6.2.3にアップグレードするには、まず.NET 8とJava 11をサポートする6.1P3にアップグレードし、次に.NET 10とJava 17をサポートする6.2.3にアップグレードしてください。既に使用している場合を除き、アップグレードパスの一部として6.2.2やその他の中間バージョンを使用しないでください。
+
+ホストのアップグレードの詳細については、link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenterリリースノート"^] の*SnapCenter 6.2.3へのホストのアップグレード*を参照してください。
+
+
+
 [[supported-upgrade-paths]]
-== サポートされるアップグレードパス
+=== サポートされるアップグレードパス
 
 このセクションでは、アップグレードできるSnapCenter のバージョンとサポートされているプラ​​グインのバージョンを示します。
 
@@ -56,7 +68,7 @@ NOTE: SnapCenter Server を 6.2 にアップグレードする場合は、プラ
 
 
 
-.3+| 6.1  a| 
+.4+| 6.1  a| 
 6.2
  a| 
 * 6.1
@@ -77,7 +89,14 @@ NOTE: SnapCenter Server を 6.2 にアップグレードする場合は、プラ
 
 
 
-.2+| 6.2 | 6.2.1  a| 
+| 6.2.3  a| 
+* 6.2.2
+* 6.2.3
+
+
+
+
+.3+| 6.2 | 6.2.1  a| 
 * 6.2
 
 
@@ -87,5 +106,14 @@ NOTE: SnapCenter Server を 6.2 にアップグレードする場合は、プラ
 * 6.2
 
 
+
+
+| 6.2.3  a| 
+* 6.2.2
+* 6.2.3
+
+
 |===
+ホストをSnapCenter 6.2.3にアップグレードする詳細については、link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenterリリースノート"^]の*ホストのSnapCenter 6.2.3へのアップグレード*を参照してください。
+
 SnapCenter Plug-in for VMware vSphere のアップグレード方法については、以下を参照してください。 https://docs.netapp.com/us-en/sc-plugin-vmware-vsphere/scpivs44_upgrade.html["SnapCenter Plug-in for VMware vSphere をアップグレードします"^] 。

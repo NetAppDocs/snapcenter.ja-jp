@@ -4,7 +4,7 @@ sidebar: sidebar
 keywords: upgrade paths, supported, upgrade to SnapCenter 
 summary: SnapCenterでサポートされているアップグレードパス。 
 ---
-= サポートされるSnapCenterのアップグレードパス
+= SnapCenterのアップグレードパス
 :allow-uri-read: 
 :icons: font
 :imagesdir: ../media/
@@ -15,6 +15,23 @@ summary: SnapCenterでサポートされているアップグレードパス。
 
 
 NOTE: SnapCenter Server を 6.2 にアップグレードする場合は、プラグインも 6.2 にアップグレードしてください。
+
+
+
+[[recommended-upgrade-path]]
+== 推奨されるアップグレードパス
+
+NetAppは、サポートされている最新のSnapCenterバージョン6.2.3にアップグレードして、SnapCenterとの互換性と最適なパフォーマンスを確保することを推奨しています。
+
+
+CAUTION: 6.0より前のバージョン、または6.0からSnapCenter 6.2.3にアップグレードするには、まず.NET 8とJava 11をサポートする6.1P3にアップグレードし、次に.NET 10とJava 17をサポートする6.2.3にアップグレードしてください。既に使用している場合を除き、アップグレードパスの一部として6.2.2やその他の中間バージョンを使用しないでください。
+
+ホストのアップグレードの詳細については、link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenterリリースノート"^] の*SnapCenter 6.2.3へのホストのアップグレード*を参照してください。
+
+
+
+[[supported-upgrade-paths]]
+=== サポートされるアップグレードパス
 
 |===
 | SnapCenterサーバのバージョン | SnapCenterサーバを直接アップグレードできる環境 | サポートされるプラグインのバージョン 
@@ -45,7 +62,7 @@ NOTE: SnapCenter Server を 6.2 にアップグレードする場合は、プラ
 
 
 
-.3+| 6.1  a| 
+.4+| 6.1  a| 
 6.2
  a| 
 * 6.1
@@ -66,7 +83,14 @@ NOTE: SnapCenter Server を 6.2 にアップグレードする場合は、プラ
 
 
 
-.2+| 6.2 | 6.2.1  a| 
+| 6.2.3  a| 
+* 6.2.2
+* 6.2.3
+
+
+
+
+.3+| 6.2 | 6.2.1  a| 
 * 6.2
 
 
@@ -74,6 +98,13 @@ NOTE: SnapCenter Server を 6.2 にアップグレードする場合は、プラ
 
 | 6.2.2  a| 
 * 6.2
+
+
+
+
+| 6.2.3  a| 
+* 6.2.2
+* 6.2.3
 
 
 |===

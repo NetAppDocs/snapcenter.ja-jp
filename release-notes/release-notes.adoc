@@ -11,9 +11,9 @@ summary: このリリースの SnapCenter サーバおよび SnapCenter プラ�
 
 
 [role="lead"]
-SnapCenter 6.2、6.2.1、および 6.2.2 で利用可能な新機能と強化された機能について説明します。
+SnapCenter 6.2、6.2.1、6.2.2、および6.2.3で利用可能な新機能と強化された機能について説明します。
 
-新機能と機能強化の完全なリストについては、link:what's-new-in-snapcenter622.html["SnapCenter 6.2.2の新機能"]を参照してください。
+新機能と機能強化の完全なリストについては、link:what's-new-in-snapcenter623.html["SnapCenter 6.2.3の新機能"]を参照してください。新機能と機能強化の完全なリストについては、link:what's-new-in-snapcenter622.html["SnapCenter 6.2.2の新機能"]を参照してください。
 
 新機能と機能強化の完全なリストについては、link:what's-new-in-snapcenter621.html["SnapCenter 6.2.1の新機能"]を参照してください。
 

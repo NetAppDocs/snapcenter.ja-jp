@@ -1,0 +1,18 @@
+---
+permalink: 'release-notes/what"s-new-in-snapcenter623.html' 
+sidebar: sidebar 
+keywords: what is new, features, enhancements, 6.2.3 
+summary: SnapCenter ソフトウェアの 6.2.3 リリースには新機能や機能拡張はなく、SnapCenter サーバおよびプラグインに関する既知のバグ修正と認定バージョンの更新のみが含まれています。 
+---
+= SnapCenter software 6.2.3の新機能
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+SnapCenterソフトウェアの6.2.3リリースには、新機能や機能強化はありません。
+
+SnapCenterサーバーとプラグインの既知のバグ修正と適格バージョンのアップデートのみが含まれています。詳細については、link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenterリリースノート"^]を参照してください。
+
+ホストをSnapCenter 6.2.3にアップグレードする場合、ホストのアップグレードの詳細については、link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenterリリースノート"^]の*SnapCenter 6.2.3へのホストのアップグレード*を参照してください。

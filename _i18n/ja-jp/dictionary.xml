@@ -6658,7 +6658,6 @@
   <block id="061b9167e88f686d39fa02000809052c" category="list-text">リモートホストに対するローカルログイン権限を持つローカル管理者権限を持つユーザが必要です。</block>
   <block id="953acf14bebe77c11e648186f3957214" category="list-text">SQL Serverに対するsysadmin権限を持つユーザが必要です。</block>
   <block id="d165009fc919b7c43f63036983c47ae0" category="paragraph">SnapCenter Plug-in for Microsoft SQL Server は Microsoft VDI Framework を使用しますが、これには sysadmin アクセスが必要です。</block>
-  <block id="9221af74572734362746f0af9104d884" category="inline-link">Microsoft のサポート記事 2926557 ：「 SQL Server VDI backup and restore operations require Sysadmin privileges</block>
   <block id="9c9a08a242e9f6311be9fa5bd945d582" category="list-text">SnapManager for Microsoft SQL Server がインストールされている場合は、サービスとスケジュールを停止または無効にしておく必要があります。</block>
   <block id="1931c747684bb6010ac638ae2be606b3" category="paragraph">バックアップジョブまたはクローンジョブを SnapCenter にインポートする予定の場合は、 SnapManager for Microsoft SQL Server をアンインストールしないでください。</block>
   <block id="024ecfe0da835b1f362b5e64ec1408ab" category="list-text">ホストをサーバから完全修飾ドメイン名（FQDN）に解決できる必要があります。</block>
@@ -9394,12 +9393,9 @@
   <block id="5aae26cfc631423a28ee9f3eea8618b0" category="cell">6.2.1</block>
   <block id="4405435b2ad2e79a5a4506de478aafd7" category="summary">SnapCenter ソフトウェアの 6.2.1 リリースには新機能や機能拡張はなく、SnapCenter サーバおよびプラグインに関する既知のバグ修正と認定バージョンの更新のみが含まれています。</block>
   <block id="fed22bd00ec1bb7537e843bbc0886bcc" category="doc">SnapCenter software 6.2.1の新機能</block>
-  <block id="f6a2ad4b89455cf23e3e4843e1f51aee" category="inline-link-macro">SnapCenter 6.2.1 リリースノート</block>
-  <block id="f0de22be0ad3dd3c1e51ed207f0e298e" category="paragraph">SnapCenterソフトウェアの6.2.1リリースには、新機能や機能強化はありません。SnapCenterサーバーとプラグインの既知のバグ修正と適格バージョンのアップデートのみが含まれています。詳細については、<block ref="f297672c4e3c5441ce384d3bd8457e0c" category="inline-link-macro-rx"></block>を参照してください。</block>
   <block id="92f7e9adcc0061bde4c2abd78f00e01e" category="paragraph">CA証明書をSnapCenter Plug-in for VMware vSphereで構成するには、<block ref="e0ef04da7ad7ee6e29cb49ed5497582e" category="inline-link-rx"></block>を参照してください。</block>
   <block id="0ff275ffe02e672fcd7c5215c9cbcfb6" category="paragraph"><block ref="a578dd94961bb2b0ce287d29a112740b" prefix="" category="inline-code"></block><block ref="e685e5103f8306754d61ec1a0da15686" prefix=" " category="inline-code"></block><block ref="0897acf49c7c1ea9f76efe59187aa046" prefix=" " category="inline-code"></block></block>
   <block id="11428fc511268a2c63fa0e7ebcb2530d" category="paragraph"><block ref="ee29fb805334372351c3e459eaf40ac3" prefix="" category="inline-code"></block><block ref="e685e5103f8306754d61ec1a0da15686" prefix=" " category="inline-code"></block><block ref="0897acf49c7c1ea9f76efe59187aa046" prefix=" " category="inline-code"></block></block>
-  <block id="2af0fc8c21c11cf5ed04e0063f53931e" category="paragraph"><block ref="2af0fc8c21c11cf5ed04e0063f53931e" category="inline-link-rx"></block></block>
   <block id="58065290ed803cdf3874ac1d4114dcef" category="list-text">スタンドアロン構成およびデータベース可用性グループ構成には、Microsoft Exchange Server を使用する必要があります。サポートされている Microsoft Exchange Server のバージョンについては、<block ref="a56461e56210fb5ec91e8f031015b65a" category="inline-link-macro-rx"></block>を参照してください。</block>
   <block id="00ae82bfdfa80871841f81003a4c71b8" category="list-text">ファイアウォールで以下のポートがブロックされていないことを確認してください。ブロックされている場合、ホストの追加操作は失敗します。この問題を解決するには、動的ポート範囲を設定する必要があります。詳細については、<block ref="70d4a5fd2803e35738264291f84fc1aa" category="inline-link-rx"></block>を参照してください。サポートされているバージョンのMicrosoft Exchange Serverについては、<block ref="a56461e56210fb5ec91e8f031015b65a" category="inline-link-macro-rx"></block>を参照してください。</block>
   <block id="e009ef54959ef44bca3f7d7710210754" category="list-text">Windows Server 2012 R2とExchange 2013のポート範囲は6,000～6,500です。</block>
@@ -9444,17 +9440,12 @@
   <block id="39ba353d702229155256e298616dd0e9" category="list-text">Linuxホストに、SnapCenter 6.2.1以降の場合はJava 17を、SnapCenter 6.2以前の場合はJava 11をインストールしている必要があります。</block>
   <block id="f876eb454a143bb9b6ede6eb4f5d0c25" category="list-text">ASP.NET Core Runtime 10.0.7 Hosting Bundle（またはそれ以降のバージョン）がインストールされている必要があります。</block>
   <block id="12eef6603e9d6e7e0f7396e2f1e8f9f1" category="list-text">PowerShell 7.6.1（以降）がインストールされている必要があります。</block>
-  <block id="b019cdc322bc185f2cdc3f59ae2b1ac4" category="paragraph">SnapCenter 6.2、6.2.1、および 6.2.2 で利用可能な新機能と強化された機能について説明します。</block>
   <block id="6993919150e52bd9b34176c264e22513" category="inline-link-macro">SnapCenter 6.2.2の新機能</block>
-  <block id="3043c81c3ea9bb59a962f1a8c25998aa" category="paragraph">新機能と機能強化の完全なリストについては、<block ref="b49911080e0d8e9d778dd3850ba77c90" category="inline-link-macro-rx"></block>を参照してください。</block>
   <block id="7276a69fb4994eeb60e98f647f8809cc" category="inline-link">SnapCenter Software 6.2.2リリースノート</block>
   <block id="5c4c3a61d43c17720237d0252bd7964f" category="paragraph">既知の問題、制限事項、修正された問題、および新規コマンドと変更されたコマンドの詳細については、<block ref="310da251eb499e87cac462ed442bc118" category="inline-link-rx"></block>を参照してください。リリースノートにアクセスするには、NetAppアカウントでサインインするか、アカウントを作成する必要があります。</block>
   <block id="3e7e96fad5e237fb2d5a081c6cb11212" category="cell">6.2.2</block>
-  <block id="ec72aa272d1e0c8676733268fcea8629" category="inline-link-macro">SnapCenter 6.2.2 リリースノート</block>
-  <block id="3939a14b7eae2f5a633f8c4b2e990fa8" category="paragraph">SnapCenter software 6.2 リリースには、既知のバグ修正と、SnapCenter サーバーおよびプラグインの対応バージョンのアップデートが含まれています。また、以下の拡張機能も含まれています。詳細については、<block ref="8325eb4c00d5692ebe130b4b8b28f43c" category="inline-link-macro-rx"></block>を参照してください。</block>
   <block id="1d9c92dfdf9a7170a6f57175018cd0b6" category="summary">SnapCenter ソフトウェアの 6.2.2 リリースには新機能や機能拡張はなく、SnapCenter サーバおよびプラグインに関する既知のバグ修正と認定バージョンの更新のみが含まれています。</block>
   <block id="f45649ab475309b80142ce8fdc3cfeeb" category="doc">SnapCenter software 6.2.2の新機能</block>
-  <block id="132161a0728f2aca84e97d9ad274492b" category="paragraph">SnapCenterソフトウェアの6.2.2リリースには、新機能や機能強化はありません。SnapCenterサーバーとプラグインの既知のバグ修正と適格バージョンのアップデートのみが含まれています。詳細については、<block ref="8325eb4c00d5692ebe130b4b8b28f43c" category="inline-link-macro-rx"></block>を参照してください。</block>
   <block id="cd093f4c82c3df7f4e6ea55c02b1ffda" category="list-text">ASP.NET Core Runtime 10.0.7 Hosting Bundle （またはそれ以降のバージョン）および PowerShell 7.6.1 （またはそれ以降のバージョン）をインストールしてください。</block>
   <block id="fd0b9239b899bfaafa239db9df2999d8" category="list-text">ASP.NET Core Runtime 10.0.7 Hosting Bundle （またはそれ以降）および PowerShell 7.6.1 （またはそれ以降）が Windows プラグインホストにインストールされていることを確認してください。</block>
   <block id="66898743f260fbb7a17be9643b2f4490" category="list-text">SnapCenter 6.2.1以降にはJava 17 （Oracle Java、OpenJDK、またはSAP JDK）、SnapCenter 6.2以前にはJava 11が、WindowsおよびLinuxのプラグインホストにインストールされていることを確認してください。</block>
@@ -10020,4 +10011,24 @@
   <block id="56612541ccd886dc39344f635827756c" category="list-text">SnapCenterは、クローン削除操作の一部として作成されたigroupを削除しません。これは、今後のクローン作成やリストア操作のために保持されます。</block>
   <block id="3156e86fd2bdb0611b9b9c89c87999b7" category="list-text">NVMe over TCPおよびNVMe over FCストレージレイアウトの場合、SnapCenterは、LUNのリストアまたはクローン操作中にNVMeサブシステムがまだ存在しない場合、自動的に作成します。</block>
   <block id="4426256068c2cde9d001eb996c0ed069" category="list-text">SnapCenterは、クローンの削除操作の一環として作成されたサブシステムを削除しません。今後のクローン作成やリストア操作のために保持されます。サブシステムを削除する場合は、ONTAPから削除し、次のコマンドを使用してホストから切断します：<block ref="49bebb92a89712c3abd8ca411ed2bb21" prefix=" " category="inline-code"></block> <block ref="42f6268ffadaad1cb31f90aff2a0b50b" prefix=" " category="inline-code"></block>をサブシステムの実際のNQNに置き換えます。</block>
+  <block id="ab8c41fe6c0631568c4f7721188add28" category="paragraph">SnapCenter 6.2、6.2.1、6.2.2、および6.2.3で利用可能な新機能と強化された機能について説明します。</block>
+  <block id="71d666a1ece80d37fc99f3fb4040beb8" category="inline-link-macro">SnapCenter 6.2.3の新機能</block>
+  <block id="41aef99112aa5172c10c621cf5da53e8" category="paragraph">新機能と機能強化の完全なリストについては、<block ref="2155740d9940c2bc1556235aa7189068" category="inline-link-macro-rx"></block>を参照してください。新機能と機能強化の完全なリストについては、<block ref="b49911080e0d8e9d778dd3850ba77c90" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="56d11aa60f1e8b5d8731445c4d250b09" category="doc">SnapCenterのアップグレードパス</block>
+  <block id="ae3c4052759d52b1e22fb192d17f29b7" category="section-title">推奨されるアップグレードパス</block>
+  <block id="9e72d8328f79d15398854da7b2794a1b" category="paragraph">NetAppは、サポートされている最新のSnapCenterバージョン6.2.3にアップグレードして、SnapCenterとの互換性と最適なパフォーマンスを確保することを推奨しています。</block>
+  <block id="163b15a5dca02d28e2445b18b3de6862" category="admonition">6.0より前のバージョン、または6.0からSnapCenter 6.2.3にアップグレードするには、まず.NET 8とJava 11をサポートする6.1P3にアップグレードし、次に.NET 10とJava 17をサポートする6.2.3にアップグレードしてください。既に使用している場合を除き、アップグレードパスの一部として6.2.2やその他の中間バージョンを使用しないでください。</block>
+  <block id="8c02671efcef8b6a724887efbfbaa46a" category="inline-link-macro">SnapCenterリリースノート</block>
+  <block id="ffb1843dceaa58f89d906d41dc88c123" category="paragraph">ホストのアップグレードの詳細については、<block ref="c12c01bc09a3f61e41d7f2a98eb13862" category="inline-link-macro-rx"></block> の*SnapCenter 6.2.3へのホストのアップグレード*を参照してください。</block>
+  <block id="5c4d30aeb4e6059223dc156f675a1315" category="cell">6.2.3</block>
+  <block id="d723121d9ecbf7e5520f9d8a9ecbe11a" category="paragraph">SnapCenter software 6.2 リリースには、既知のバグ修正と、SnapCenter サーバーおよびプラグインの対応バージョンのアップデートが含まれています。また、以下の拡張機能も含まれています。</block>
+  <block id="b3fe65d6300325740113ade6cc8fd3f2" category="paragraph">詳細については、<block ref="c12c01bc09a3f61e41d7f2a98eb13862" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="cf984782b22632f0c24d17fe92e2b0bd" category="paragraph">SnapCenterソフトウェアの6.2.1リリースには、新機能や機能強化はありません。</block>
+  <block id="35f1c704c4de930b04f776710bd0aba9" category="paragraph">SnapCenterサーバーとプラグインの既知のバグ修正と適格バージョンのアップデートのみが含まれています。詳細については、<block ref="c12c01bc09a3f61e41d7f2a98eb13862" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="5f39a09f48a40a5fbced091639035408" category="paragraph">SnapCenterソフトウェアの6.2.2リリースには、新機能や機能強化はありません。</block>
+  <block id="92ef69937457efbd5f4fbf8a70556363" category="summary">SnapCenter ソフトウェアの 6.2.3 リリースには新機能や機能拡張はなく、SnapCenter サーバおよびプラグインに関する既知のバグ修正と認定バージョンの更新のみが含まれています。</block>
+  <block id="9a9fb0522345d7bedd5c343326c0af18" category="doc">SnapCenter software 6.2.3の新機能</block>
+  <block id="a83a9a8dd992eb258a6c4abc6c6b2c97" category="paragraph">SnapCenterソフトウェアの6.2.3リリースには、新機能や機能強化はありません。</block>
+  <block id="064072d3b881bfbb5d5f6ea225eb8867" category="paragraph">ホストをSnapCenter 6.2.3にアップグレードする場合、ホストのアップグレードの詳細については、<block ref="c12c01bc09a3f61e41d7f2a98eb13862" category="inline-link-macro-rx"></block>の*SnapCenter 6.2.3へのホストのアップグレード*を参照してください。</block>
+  <block id="6fc609e22b9ec71526720e491d7f9a37" category="paragraph">ホストをSnapCenter 6.2.3にアップグレードする詳細については、<block ref="c12c01bc09a3f61e41d7f2a98eb13862" category="inline-link-macro-rx"></block>の*ホストのSnapCenter 6.2.3へのアップグレード*を参照してください。</block>
 </blocks>

@@ -11,4 +11,6 @@ summary: SnapCenter ソフトウェアの 6.2.1 リリースには新機能や�
 
 
 [role="lead"]
-SnapCenterソフトウェアの6.2.1リリースには、新機能や機能強化はありません。SnapCenterサーバーとプラグインの既知のバグ修正と適格バージョンのアップデートのみが含まれています。詳細については、link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenter 6.2.1 リリースノート"^]を参照してください。
+SnapCenterソフトウェアの6.2.1リリースには、新機能や機能強化はありません。
+
+SnapCenterサーバーとプラグインの既知のバグ修正と適格バージョンのアップデートのみが含まれています。詳細については、link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenterリリースノート"^]を参照してください。
