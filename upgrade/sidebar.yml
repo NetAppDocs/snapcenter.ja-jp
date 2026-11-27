@@ -10,5 +10,9 @@ entries:
   url: "/upgrade/task_upgrade_snapcenter.html"
 - title: LinuxホストでのSnapCenterサーバのアップグレード
   url: "/upgrade/upgrade_snapcenter_server_linux.html"
+- title: ホストを最新のSnapCenterバージョンにアップグレード
+  url: "/upgrade/learn-about-host-upgrades.html"
+- title: SnapCenterプラグインとホストのアップグレード
+  url: "/upgrade/upgrade-hosts-plugins.html"
 - title: プラグインパッケージのアップグレード
   url: "/upgrade/task_upgrade_your_plug_in_packages.html"

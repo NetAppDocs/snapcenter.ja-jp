@@ -1,0 +1,162 @@
+---
+permalink: upgrade/upgrade-hosts-plugins.html 
+sidebar: sidebar 
+keywords: upgrade, supported upgrade paths plugins hosts 
+summary: SnapCenterからSnapCenterプラグインをアップグレードするか、プラグインのバージョンを変更せずにプラグインホスト上のJava、.NET、またはPowerShellコンポーネントのみをアップグレードします。 
+---
+= SnapCenterプラグインとホストのアップグレード
+:allow-uri-read: 
+:icons: font
+:imagesdir: ./media/
+
+
+[role="lead"]
+SnapCenter からSnapCenter プラグインをアップグレードするか、プラグインのバージョンを変更せずにホスト上の Java、.NET、またはPowerShell コンポーネントのみをアップグレードすることができます。お客様の環境に合ったオプションを選択し、開始する前にホストをメンテナンスモードにしてください。
+
+|===
+| オプション | 使用する状況 | サービスの停止と開始は手動で行っていますか？ 
+
+
+| SnapCenterからのプラグインのアップグレード | SnapCenterユーザーインターフェイスを使用してプラグインをアップグレードします。 | いいえ。SnapCenterがサービスを停止および開始します。 
+
+
+| コンポーネントのみのアップグレード | Java、.NET、またはPowerShellのみを変更します（たとえば、CVEに対処するため）。プラグインのバージョンは変更されません。 | はい。サービスを停止してから再度開始する必要があります。 
+|===
+
+NOTE: ホストが新しいバージョンで正常に動作することを確認するまで、古いバージョンのJava、.NET、およびPowerShellはインストールしたままにしてください。
+
+
+
+[[plug-in-upgrade-from-snapcenter]]
+== SnapCenterからのプラグインのアップグレード
+
+.手順
+. 影響を受けるすべてのホストをメンテナンスモードに移行してください。
+. プラグインのアップグレード前に前提条件を準備します（並行してインストールしてください。古いバージョンはまだ削除しないでください）：
++
+.. Java 17 —  `JAVA_HOME`をJava 17に設定し、コマンド `java -version`でバージョンが17と表示されることを確認します（Windowsの場合、レジストリのデフォルトがJava 11のままだと、Java 17がインストールされていてもアップグレードが失敗する可能性があります）。
+.. .NET andPowerShell（ご使用のSnapCenterリリースで必要とされるもの）。
+
+
+. SnapCenterから、ホスト上のプラグインをアップグレードします。
+. SnapCenterでホストとサービスが正常であることを確認します。
+. ホスト上の他のアプリケーションで必要とされない場合は、古いJava、.NET、およびPowerShellのバージョンをアンインストールします。
+. ホストをメンテナンスモードから解除します。
+
+
+[NOTE]
+====
+* SnapCenter プラグイン Loader （SPL）、SnapCenter プラグイン Creator （SCC）、または `PluginCreatorService`サービスを手動で停止したり、 `pkill`を使用したりする必要はありません。
+* SnapCenterプラグインのアップグレードは、サービスを自動的に停止および起動します。
+* ホストが正しく準備されていない場合（たとえば、Javaのバージョンが間違っている、または `JAVA_HOME`）、アップグレードが失敗したり、アップグレード後にサービスが起動しない可能性があります。
+
+
+====
+
+
+[[component-only-upgrade-no-plug-in-upgrade]]
+== コンポーネントのみのアップグレード（プラグインアップグレードなし）
+
+.手順
+. 影響を受けるすべてのホストをメンテナンスモードに移行してください。
+. <<stop-services,アップグレード前にサービスを停止する>>の説明に従って、SnapCenterプラグインサービスを停止します。
+. 停止プロセスでクリーンアップされなかった古いプロセスは、クリアしてください。
+. 新しいJava、.NET、およびPowerShellのバージョンをインストールし、必要に応じて構成を更新します（たとえば、 `JAVA_HOME`を設定します）。
+. <<start-services,アップグレード後にサービスを開始する>> に記載されているとおりに、SnapCenter プラグインサービスを開始します。
+. SnapCenterでホストのステータスとサービスを確認します。
+. ホスト上の他のアプリケーションで必要とされない場合は、古いJava、.NET、およびPowerShellのバージョンをアンインストールします。
+. ホストをメンテナンスモードから解除します。
+
+
+
+
+[[stop-services-before-the-upgrade]]
+[[stop-services]]
+=== アップグレード前にサービスを停止する
+
+新しい Java、.NET、または PowerShell バージョンをインストールする前に、ホスト上の SnapCenter プラグイン サービスを停止してください。
+
+.LinuxおよびAIXホスト向けの手順
+. プラグインホストで以下のコマンドを実行します：
++
+.. `/opt/NetApp/snapcenter/spl/bin/spl stop`
+.. `/opt/NetApp/snapcenter/scc/bin/scc stop`
+
+
+.  `ps -ef | grep -i snapcenter`を実行して、残っているSnapCenterプロセスを確認します。
+. 古いプロセスが残っている場合は、以下のコマンドを実行してください：
++
+.. `pkill -f scAgent`
+.. `pkill -f '/opt/NetApp/snapcenter/spl'`
+.. `pkill -f '/opt/NetApp/snapcenter/scc'`
+
+
+. 続行する前に、 `ps -ef | grep -i snapcenter` を再度実行して、SnapCenter プロセスが残っていないことを確認します。
+
+
+.Windowsホスト向けの手順
+. プラグインホストのPowerShellで、 `Stop-Service -Name PluginCreatorService -Force`を実行します。
+. サービスが停止していることを確認します。
+. 続行する前に、残っているJavaプロセスとエージェントプロセスをすべて停止してください。
+
+
+
+
+[[start-services-after-the-upgrade]]
+[[start-services]]
+=== アップグレード後にサービスを開始する
+
+新しいJava、.NET、またはPowerShellのバージョンをインストールして設定したら、ホスト上のSnapCenterプラグインサービスを開始します。
+
+.LinuxおよびAIXホスト向けの手順
+. プラグインホストで以下のコマンドを実行します：
++
+.. `/opt/NetApp/snapcenter/spl/bin/spl start`
+.. `/opt/NetApp/snapcenter/scc/bin/scc start`
+
+
+
+
+.Windowsホスト向けの手順
+. プラグインホストのPowerShellで、次を実行します `Start-Service -Name PluginCreatorService`。
+
+
+
+
+[[process-checklist]]
+== プロセスチェックリスト
+
+[role="tabbed-block"]
+====
+.プラグインのアップグレード
+--
+. ホストをメンテナンスモードにします。
+. 前提条件を並行してインストールします： `JAVA_HOME`を設定したJava 17、および必要に応じて.NETとPowerShell。
+. SnapCenterからプラグインをアップグレードします。
+. ホストとサービスが正常に動作していることを確認してください。
+. ホスト上の他のアプリケーションで必要とされない場合は、古いJava、.NET、およびPowerShellのバージョンをアンインストールします。
+. ホストをメンテナンスモードから解除してください。
+
+
+--
+.コンポーネントのみのアップグレード
+--
+. ホストをメンテナンスモードにします。
+. サービスを停止し、古いプロセスをクリアします（必要に応じてLinuxおよびAIXでは `pkill`を使用します）。
+. 新しいJava、.NET、およびPowerShellバージョンをインストールし、設定を更新します。
+. サービスを開始します。
+. ホストとサービスが正常に動作していることを確認してください。
+. ホスト上の他のアプリケーションで必要とされない場合は、古いJava、.NET、およびPowerShellのバージョンをアンインストールします。
+. ホストをメンテナンスモードから解除してください。
+
+
+--
+====
+[NOTE]
+====
+* 使用する.NETおよびPowerShellのバージョンは、最新のlink:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenterリリースノート"^]に指定されています。
+* プラグインのアップグレードには、ターゲットのSnapCenterリリースでサポートされているJavaバージョンを使用してください。コンポーネントのみのアップグレードには、インストール済みのリリースでサポートされているJavaバージョンを使用してください。SnapCenter 6.2.1以降ではJava 17が必要です。SnapCenter 6.2以前ではJava 11が必要です。
+* サイトのインストールパスが `/opt/NetApp/snapcenter`と異なる場合は、実際のインストールパスを使用してください。
+
+
+====

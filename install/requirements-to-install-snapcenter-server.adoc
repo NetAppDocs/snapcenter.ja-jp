@@ -13,6 +13,16 @@ summary: SnapCenterサーバをインストールする前に、すべての要�
 [role="lead"]
 WindowsホストまたはLinuxホストにSnapCenterサーバをインストールする前に、環境のすべての要件を確認し、満たしていることを確認する必要があります。
 
+[NOTE]
+====
+SnapCenterの要件およびサポートされる構成に関する最新情報については、以下を参照してください：
+
+* link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenterリリースノート"^]
+* link:https://docs.netapp.com/us-en/snapcenter/release-notes/upgrade-path.html["SnapCenterアップグレードパス"^]
+* link:../upgrade/learn-about-host-upgrades.html["ホストを最新のSnapCenterバージョンにアップグレード"]
+
+
+====
 
 
 [[domain-and-workgroup-requirements-for-windows-host]]
@@ -52,7 +62,7 @@ Microsoft Windows
 サポートされているバージョンに関する最新情報については、 https://imt.netapp.com/imt/imt.jsp?components=180321;&solution=1257&isHWU&src=IMT["NetApp Interoperability Matrix Tool"^]。
  a| 
 * Red Hat Enterprise Linux（RHEL）8および9
-* SUSE Linux Enterprise Server（SLES）15
+* SUSE Linux Enterprise Server (SLES) 15 SP7
 
 
 サポートされているバージョンに関する最新情報については、 https://imt.netapp.com/imt/imt.jsp?components=180320;&solution=1257&isHWU&src=IMT["NetApp Interoperability Matrix Tool"^]。
@@ -98,7 +108,7 @@ SnapCenterリポジトリ用の最小ハードドライブ容量
 8GB
 
 
-NOTE: メモ： SnapCenter リポジトリがインストールされているドライブに SnapCenter サーバがある場合は、 15GB にすることを推奨します。
+NOTE: SnapCenterリポジトリがインストールされているドライブと同じドライブにSnapCenter Serverがある場合は、15 GBを使用することを推奨します。
  a| 
 該当なし
 
@@ -107,8 +117,8 @@ NOTE: メモ： SnapCenter リポジトリがインストールされている�
  a| 
 必要なソフトウェアパッケージ
  a| 
-* ASP.NET Core Runtime 10.0.7 Hosting Bundle（またはそれ以降のバージョン）
-* PowerShell 7.6.1（以降）
+* ASP.NET Core Runtime 10.0.10 Hosting Bundle（またはそれ以降のバージョン）
+* PowerShell 7.6.4（以降）
 
 
 お使いの特定のSnapCenterバージョンに対応するASP.NET CoreおよびPowerShellの最新の認定バージョンについては、link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenter Software Release Notes"^]を参照してください。
@@ -116,7 +126,7 @@ NOTE: メモ： SnapCenter リポジトリがインストールされている�
 用。 NET固有のトラブルシューティング情報。を参照してください。 https://kb.netapp.com/Advice_and_Troubleshooting/Data_Protection_and_Security/SnapCenter/SnapCenter_upgrade_or_install_fails_with_%22This_KB_is_not_related_to_the_OS%22["インターネットに接続されていないレガシーシステムでは、SnapCenter のアップグレードまたはインストールが失敗します"^]
  a| 
 * .NET Framework 8.0.12（およびそれ以降のすべての8.0.xパッチ）
-* PowerShell 7.6.1（以降）
+* PowerShell 7.6.4（以降）
 * nginxはリバースプロキシとして使用できるWebサーバ
 * Perl
 * PAM -デベル
@@ -172,198 +182,388 @@ SnapCenterソフトウェアは、異なるコンポーネント間の通信に�
 次の表に、各ポートとそのデフォルト値を示します。
 
 |===
-| ポート名 | ポート番号 | プロトコル | 方向 | 説明 
+| 名前 | 数値 | プロトコル | 方向 | ファイアウォール | カスタマイズ可能 | 目的 
 
 
  a| 
-SnapCenter Webポート
+SnapCenter Web
  a| 
 8146
  a| 
 HTTPS
  a| 
-双方向
+SnapCenterサーバへのインバウンド
  a| 
-このポートは、SnapCenterクライアント（SnapCenterユーザ）とSnapCenterサーバの間の通信に使用され、プラグインホストからSnapCenterサーバへの通信にも使用されます。
-
-ポート番号はカスタマイズできます。
+SnapCenter サーバで開く
+ a| 
+はい
+ a| 
+ブラウザ、REST、PowerShell、およびプラグインホストコールバック
 
 
 
  a| 
-SnapCenter SMCore通信ポート
+SnapCenter SMCore通信
  a| 
 8145
  a| 
 HTTPS
  a| 
-双方向
+SnapCenterサーバーからプラグインホスト
  a| 
-このポートは、SnapCenter サーバとSnapCenter プラグインがインストールされているホストの間の通信に使用されます。
-
-ポート番号はカスタマイズできます。
+各プラグインホストでインバウンドを開放する
+ a| 
+はい
+ a| 
+SnapCenterサーバーからSMCore（Windows）またはSPL（Linux/AIX）への接続
 
 
 
  a| 
-スケジューラサービスポート
+スケジューラサービス
  a| 
 8154
  a| 
 HTTPS
  a| 
+SnapCenter Server 上のローカルホスト
  a| 
-このポートは、SnapCenterサーバホスト内で管理されるすべてのプラグインのSnapCenterスケジューラワークフローを一元的にオーケストレーションするために使用されます。
-
-ポート番号はカスタマイズできます。
+スタンドアロン版はありません
+ a| 
+はい
+ a| 
+WebAppからローカルスケジューラAPIへ
 
 
 
  a| 
-RabbitMQポート
+RabbitMQ
  a| 
 5672
  a| 
-TCP
+TCP（AMQP）
  a| 
+SnapCenter Server 上のローカルホスト
  a| 
-これはRabbitMQがリッスンするデフォルトポートで、スケジューラサービスとSnapCenter間のパブリッシャ/サブスクライバモデル通信に使用されます。
+127.0.0.1にバインドされています
+ a| 
+いいえ
+ a| 
+スケジューラとSnapCenterメッセージング
 
 
 
  a| 
-MySQLのポート
+MySQLリポジトリ
  a| 
 3306
  a| 
-HTTPS
+TCP（TLSはオプション）
  a| 
+SnapCenterサーバーからMySQLへ
  a| 
-このポートは、SnapCenterリポジトリデータベースとの通信に使用されます。SnapCenterサーバからMySQLサーバへのセキュアな接続を確立できます。 link:../install/concept_configure_secured_mysql_connections_with_snapcenter_server.html["詳細"]
+MySQLがローカルの場合はなし
+ a| 
+いいえ（3306で固定）
+ a| 
+SnapCenterリポジトリデータベース
 
 
 
  a| 
-Windowsプラグインホスト
+Windowsプラグインインストール
  a| 
-135、445
+135、445、49152–65535
  a| 
 TCP
  a| 
+SnapCenterサーバからWindowsプラグインホスト
  a| 
-このポートは、SnapCenterサーバとプラグインがインストールされているホストの間の通信に使用されます。Microsoftが指定した追加のダイナミックポート範囲もオープンにする必要があります。
+プッシュインストール時のプラグインホストでの着信
+ a| 
+いいえ
+ a| 
+リモートインストール用のRPC、SMB、および動的RPC範囲
 
 
 
  a| 
-LinuxまたはAIXプラグインホスト
+LinuxまたはAIXプラグインのインストール
  a| 
 22
  a| 
-SSH
+SSH（TCP）
  a| 
-単方向
+SnapCenterサーバーからプラグインホスト
  a| 
-このポートは、SnapCenterサーバとホスト間の通信に使用され、サーバからクライアントホストに開始されます。
+プラグインホストでのインバウンドSSH
+ a| 
+SSHポートが変更された場合のみ
+ a| 
+プッシュインストールおよびホストコマンド
 
 
 
  a| 
-Windows、Linux、AIX向けSnapCenterプラグインパッケージ
- a| 
-8145
- a| 
-HTTPS
- a| 
-双方向
- a| 
-このポートは、SMCoreとプラグインパッケージがインストールされているホストの間の通信に使用されます。カスタマイズ可能。
-
-ポート番号はカスタマイズできます。
-
-
-
- a| 
-SnapCenter Plug-in for Oracle Database
+Oracleプラグイン
  a| 
 27216
  a| 
+TCP
  a| 
+Oracleプラグインホスト上のローカルホスト
  a| 
-デフォルトのJDBCポートは、Oracleデータベースへの接続にOracle用プラグインで使用されます。
+なし
+ a| 
+はい
+ a| 
+OCI-JDBCリモートオブジェクトレジストリ（1521番ポートのOracleリスナーではない）
 
 
 
  a| 
-SnapCenter Plug-in for Exchangeデータベース
+Exchangeプラグイン
  a| 
 909
  a| 
+NET.TCP
  a| 
+Exchangeホスト上のLocalhost
  a| 
-デフォルトのNETです。 TCPポートは、Plug-in for WindowsでExchange VSSコールバックに接続するために使用されます。
+なし
+ a| 
+はい
+ a| 
+SnapDriveサービスからNetApp VSSプロバイダへ
 
 
 
  a| 
-NetAppでサポートされるSnapCenter用プラグイン
+NetAppがサポートするプラグイン（SCC）
  a| 
 9090
  a| 
 HTTPS
  a| 
+プラグインホスト上のローカルホスト
  a| 
-これはプラグイン ホストでのみ使用される内部ポートであり、ファイアウォールの例外は必要ありません。
-
-SnapCenter サーバーとプラグイン間の通信は、ポート 8145 を介してルーティングされます。
-
-
-
+なし
  a| 
-ONTAPクラスタまたはSVMの通信ポート
+いいえ
  a| 
-* 443（HTTPS）
-* 80（HTTP）
-
- a| 
-* HTTPS
-* HTTP
-
- a| 
-双方向
- a| 
-このポートは、SnapCenterサーバを実行するホストとSVMの間の通信にSAL（ストレージ抽象化レイヤ）で使用されます。現在、このポートは、SnapCenterプラグインホストとSVMの間の通信にSnapCenter for Windows Plug-inホストのSALでも使用されています。
+SPLからローカルカスタムプラグインへのプロセス
 
 
 
  a| 
-SAP HANAデータベース向けSnapCenterプラグイン
+ONTAPクラスタまたはSVM
  a| 
-* 3instance_number13
-* 3instance_number15
-
+443 （HTTPS）、80 （HTTP）
  a| 
-* HTTPS
-* HTTP
-
+HTTPS / HTTP
  a| 
-双方向
+SnapCenter ServerおよびWindowsプラグインホストからONTAP管理LIFへのアウトバウンド
  a| 
-マルチテナントデータベースコンテナ（MDC）のシングルテナントの場合、ポート番号は13で終わります。MDC以外の場合、ポート番号は15で終わります。
-
-ポート番号はカスタマイズできます。
+アウトバウンド
+ a| 
+いいえ
+ a| 
+ストレージ抽象化レイヤー（SAL）
 
 
 
  a| 
-PostgreSQL向けSnapCenterプラグイン
+SAP HANAプラグイン
+ a| 
+3NN13、3NN15、3NN41
+ a| 
+TCP（TLSはオプション）
+ a| 
+プラグインホストからHANAホストへ
+ a| 
+プラグインホストからHANAホストへのインバウンド
+ a| 
+はい、インスタンス単位で
+ a| 
+SQLアクセス（SAP HANA SQLテーブルを参照）
+
+
+
+ a| 
+PostgreSQLプラグイン
  a| 
 5432
  a| 
+TCP（TLSはオプション）
  a| 
+PostgreSQLのプラグインホスト
  a| 
-このポートは、PostgreSQL用プラグインによるPostgreSQLクラスタへの通信に使用されるデフォルトのPostgreSQLポートです。
+データベースホストでの受信
+ a| 
+はい
+ a| 
+PostgreSQLクライアント接続
 
-ポート番号はカスタマイズできます。
+
+
+ a| 
+Active Directory
+ a| 
+389つまたは636つ
+ a| 
+TCP（LDAP、LDAPS）
+ a| 
+SnapCenterサーバからドメイン コントローラへ
+ a| 
+-
+ a| 
+-
+ a| 
+ドメイン認証
+
+
+
+ a| 
+Linux SnapCenter 内部Web
+ a| 
+8147
+ a| 
+HTTP
+ a| 
+Linux 上のローカルホストSnapCenterサーバ
+ a| 
+-
+ a| 
+-
+ a| 
+内部WebAppポート（8146は外部ポートのまま）
+
+
+
+ a| 
+SMCoreが存在する場合のLinux SPL
+ a| 
+9091
+ a| 
+HTTPS
+ a| 
+SnapCenter ServerからそのLinuxホストへ
+ a| 
+-
+ a| 
+-
+ a| 
+SMCoreが存在する場合のSPL通信
 
 |===
+
+
+[[sap-hana-sql-ports-client-connections-instance-nn]]
+=== SAP HANA SQLポート（クライアント接続、インスタンスNN）
+
+|===
+| データベース | ポートパターン | インスタンス 00 | インスタンス01 
+
+
+ a| 
+SYSTEMDB （マルチテナント）
+ a| 
+3NN13を使用したチャンク アップロード署名要求がサポートされるようになりました。
+ a| 
+30013
+ a| 
+30113
+
+
+
+ a| 
+最初のテナント、または単一コンテナデータベース
+ a| 
+3NN15を使用したチャンク アップロード署名要求がサポートされるようになりました。
+ a| 
+30015
+ a| 
+30115
+
+
+
+ a| 
+2番目のテナント
+ a| 
+3NN41を使用したチャンク アップロード署名要求がサポートされるようになりました。
+ a| 
+30041
+ a| 
+30141
+
+
+
+ a| 
+追加のテナントごとに
+ a| 
+前のポート + 3
+ a| 
+30044、30047、…
+ a| 
+30144、30147、…
+
+|===
+
+
+[[sap-hana-system-replication-hsr-ports-instance-nn]]
+=== SAP HANAシステムレプリケーション（HSR）ポート、インスタンスNN
+
+|===
+| ポート | プロトコル | 方向 | 目的 
+
+
+ a| 
+4NN00–4NN99を使用したチャンク アップロード署名要求がサポートされるようになりました。
+ a| 
+TCP
+ a| 
+プライマリホスト ↔ セカンダリホスト
+ a| 
+全範囲がHSR用に予約されています。両方のサイトで空いている必要があります。
+
+
+
+ a| 
+4NN01を使用したチャンク アップロード署名要求がサポートされるようになりました。
+ a| 
+TCP
+ a| 
+プライマリ → セカンダリ
+ a| 
+ログとデータの送信（マルチテナント）
+
+
+
+ a| 
+4NN02を使用したチャンク アップロード署名要求がサポートされるようになりました。
+ a| 
+TCP
+ a| 
+プライマリ ↔ セカンダリ
+ a| 
+暗号化されていないメタデータ。 `hdbnsutil -sr_register`が使用します。
+
+
+
+ a| 
+4NN06を使用したチャンク アップロード署名要求がサポートされるようになりました。
+ a| 
+TCP
+ a| 
+プライマリ ↔ セカンダリ
+ a| 
+暗号化されたメタデータ
+
+|===
+[NOTE]
+====
+* マルチテナントシステムのデフォルトのレプリケーションポートオフセットは10000です。
+* 単一コンテナから変換されたシステムはオフセット100を保持するため、インスタンスNN+1は両方のサイトで空いている必要があります。
+
+
+====

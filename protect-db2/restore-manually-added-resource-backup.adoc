@@ -18,8 +18,8 @@ SnapCenterを使用すると、1つ以上のバックアップからデータを
 * リストアするリソースまたはリソースグループに対して実行中のバックアップ処理がある場合は、キャンセルしておく必要があります。
 * リストア前、リストア後、マウント、およびアンマウントの各コマンドを実行する場合は、プラグインホストで使用可能なコマンドリストにコマンドが存在するかどうかを次のパスから確認する必要があります。
 +
-** Windowsホストのデフォルトの場所：_C：\Program NetApp SnapCenter SnapCenter Plug-in Creator\etc\allowed_commands.config_
-** Linuxホストのデフォルトの場所：_/opt/linux/scc/etc/allowed_commands.config_ NetApp SnapCenter
+** Windowsホスト上のデフォルトの場所： `C:\Program Files\NetApp\SnapCenter\Snapcenter Plug-in Creator\etc\allowed_commands.config`
+** Linuxホスト上のデフォルトの場所： `/opt/NetApp/snapcenter/scc/etc/allowed_commands.config`
 
 
 
@@ -28,9 +28,30 @@ SnapCenterを使用すると、1つ以上のバックアップからデータを
 NOTE: コマンドがコマンドリストに存在しない場合、処理は失敗します。
 
 .タスクの内容
-* ONTAP 9.12.1以前のバージョンでは、リストアの一環としてSnapLockヴォールトSnapshotから作成されたクローンにSnapLockヴォールトの有効期限が継承されます。SnapLockの有効期限が過ぎた時点で、ストレージ管理者がクローンを手動でクリーンアップする必要があります。
+* 手動で追加されたリソースの場合、SnapCenterはリストア中にDb2コマンドを実行しません。データベースへの接続を確認したり、 `ROLLFORWARD`を実行したりすることはありません。
+* ボリュームリバートは、プライマリバックアップからのリストアにのみ使用されます。LinuxおよびAIXホストでは、セカンダリ（ミラーリングまたは保管）バックアップからSANリソースをリストアする場合、SnapCenterはLUNのSnapMirrorリストアを使用します。
+* ONTAP 9.12.1以前のバージョンでは、リストアの一部としてSnapLock Vaultスナップショットから作成されたクローンは、SnapLock Vaultの有効期限を継承します。SnapLockの有効期限が過ぎたあと、ストレージ管理者はクローンを手動でクリーンアップする必要があります。
 
 
+次の表は、ストレージの種類に基づいて、SnapCenterがプライマリバックアップから手動で追加されたリソースの完全なリソースリストアを実行する方法を説明しています。
+
+|===
+| ストレージ | リソース全体のリストア 
+
+
+ a| 
+NAS
+ a| 
+ボリュームのリバート（ボリュームSnapRestore）、SnapCenterはボリューム上のファイルを認識しないため。
+
+
+
+ a| 
+SAN
+ a| 
+LUN全体のSFSR。それらのLUN上の他のデータもすべて復元されます。
+
+|===
 [role="tabbed-block"]
 ====
 .SnapCenter UI
@@ -57,16 +78,13 @@ NOTE: バックアップはリソースグループのものである場合も�
 +
 image::../media/restoring_resource.gif[リソースのリストア]
 
-. [Restore Scope]ページで、*[Complete Resource]*を選択します。
+. 「復元範囲」ページで、*リソースの完全復元*を選択して、Db2データベースの構成済みデータボリューム（NAS）またはLUN（SAN）をすべて復元します。
 +
-.. [Complete Resource]*を選択すると、IBM DB2データベースの設定済みデータボリュームがすべてリストアされます。
-+
-リソースにボリュームまたはqtreeが含まれている場合、そのボリュームまたはqtreeでリストア対象として選択されたSnapshotのあとに作成されたSnapshotは削除され、リカバリすることはできません。また、同じボリュームまたはqtreeで他のリソースがホストされている場合、そのリソースも削除されます。
+リソースにボリュームまたはqtreeが含まれている場合、そのボリュームまたはqtreeのリストア用のSnapshotが選択されたあとに作成されたSnapshotは削除され、リカバリすることはできません。また、同じボリュームまたはqtreeで他のリソースがホストされている場合、そのリソースも削除されます。
 
+. 復元するボリューム、qtree、またはLUNを選択してください。
 +
 LUNは複数選択できます。
-
-
 
 +
 
@@ -81,9 +99,6 @@ NOTE: 「 * all * 」を選択すると、ボリューム、 qtree 、または 
 . 概要を確認し、 [ 完了 ] をクリックします。
 . 操作の進行状況を監視するには、 * Monitor * > * Jobs * をクリックします。
 
-
-.終了後
-ロールフォワードステータスが「DB PENDING」の場合にのみリカバリが可能です。このステータスは、アーカイブログが有効なDB2データベースに適用されます。
 
 --
 .PowerShellコマンドレット
@@ -178,3 +193,5 @@ Restore-SmBackup -PluginCode 'DB2' -AppObjectId cn24.sccore.test.com\DB2\db2inst
 
 --
 ====
+.終了後
+SnapCenterは、復元されたデータベースを初期化したり、手動で追加されたリソースのロールフォワードを実行したりしません。
