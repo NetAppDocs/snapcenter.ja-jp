@@ -6474,27 +6474,16 @@
   <block id="d5a74f53cbdf10b9d67fd47cd34a659a" category="list-text">セカンダリストレージとの SnapMirror 関係があるリソースをバックアップする場合は、ストレージユーザに割り当てられた ONTAP ロールに「「 "'napmirror all" 」権限を含める必要があります。ただし、「 vsadmin 」ロールを使用している場合、「 'SnapMirro all 」権限は必要ありません。</block>
   <block id="71bf6e81bdfb948b524b45205bf1d65f" category="list-text">Active Directory（AD）ユーザが開始したバックアップ処理は、そのADユーザまたはグループにSQLインスタンスクレデンシャルが割り当てられていないと失敗します。SQL インスタンスの資格情報は、 * 設定 * &gt; * ユーザーアクセス * ページから AD ユーザーまたはグループに割り当てる必要があります。</block>
   <block id="a82b50b51aff58b2b37cd32ccf921c55" category="list-text">リソースグループに異なるホストの複数のデータベースが含まれている場合、ネットワークの問題が原因で、一部のホストでのバックアップ処理が遅くトリガーされることがあります。Set-SmConfigSettings PSコマンドレットを使用して、web.configでFMaxRetryForUninitializedHostsの値を設定する必要があります。</block>
-  <block id="2fd9111fd14738ba180065d2a1781ed9" category="summary">SnapCenter Plug-in for Microsoft SQL Server のバックアップから SQL Server データベースをリストアする前に、以下の要件を満たしていることを確認する必要があります。</block>
   <block id="818095849ac39056a1077a0f3a155684" category="doc">データベースをリストアする際の要件</block>
   <block id="20b078430559b42b4240a3017f788a65" category="list-text">データベースをリストアするには、ターゲットSQL Serverインスタンスがオンラインで実行されている必要があります。</block>
   <block id="b094182973618384d34ac408ccdbc260" category="paragraph">これは、ユーザデータベースのリストア処理とシステムデータベースのリストア処理の両方に該当します。</block>
   <block id="5afa882e6a333b1496afa5fc5891607c" category="list-text">リモートアドミニストレーションサーバまたはリモート検証サーバでスケジュール設定しているジョブも含め、リストアする SQL Server データに対して実行されるスケジュール設定されている SnapCenter 処理を無効にする必要があります。</block>
   <block id="b4f1a9d0380d9a08988b6963b049898a" category="list-text">システムデータベースが機能していない場合は、まずSQL Serverユーティリティを使用してシステムデータベースを再構築する必要があります。</block>
   <block id="4ce23d0c0ae4ca620e8cbe0ec1fb9ae9" category="list-text">プラグインをインストールする場合は、可用性グループ（AG）のバックアップをリストアする権限を他のロールに付与してください。</block>
-  <block id="9de6eb051d7d5901e06a3ea818c92b79" category="paragraph">次のいずれかの条件が満たされると、AGのリストアが失敗します。</block>
-  <block id="2a119758ae086d8d32eaa4646e0ef9da" category="list-text">RBACユーザがプラグインをインストールし、管理者がAGバックアップをリストアしようとした場合</block>
-  <block id="7a86c31942118e0dffd4bc26f32d17d3" category="list-text">管理者がプラグインをインストールし、RBACユーザがAGバックアップをリストアしようとした場合</block>
   <block id="b9bcad05f774685d204d175d4a71a9a0" category="list-text">カスタムログディレクトリのバックアップを別のホストにリストアする場合は、SnapCenterサーバとプラグインホストに同じバージョンのSnapCenterがインストールされている必要があります。</block>
-  <block id="f2ed827e29c57bcbd9e8bc612f8307f2" category="list-text">Microsoft修正プログラムKB2887595をインストールしておく必要があります。KB2887595の詳細については、Microsoftサポートサイトを参照してください。</block>
-  <block id="834a032ae363b3b656aaeecb6f1b7c3e" category="inline-link">Microsoft のサポート記事 2887595 ：「 Windows RT 8.1 、 Windows 8.1 、 and Windows Server 2012 R2 update rollup ： November 2013</block>
-  <block id="145ee2da76e280f3ab74f8e48a4f6229" category="paragraph"><block ref="145ee2da76e280f3ab74f8e48a4f6229" category="inline-link-rx"></block></block>
-  <block id="3a398ade5cc2db068632e3780c5f9812" category="list-text">リソースグループまたはデータベースをバックアップしておく必要があります。</block>
   <block id="1dc16d578df13bb68e843ba44a6ec58e" category="list-text">Snapshotをミラーまたはバックアップにレプリケートする場合は、SnapCenter管理者がユーザにソースボリュームとデスティネーションボリュームの両方に対してStorage Virtual Machine（SVM）を割り当てておく必要があります。</block>
   <block id="14310a3e36aca9ee4f8ae01ecce176f6" category="paragraph">管理者によるユーザへのリソースの割り当て方法については、 SnapCenter のインストール情報を参照してください。</block>
   <block id="9ab48724fd891b73fc67de8664319345" category="list-text">データベースをリストアする前に、すべてのバックアップジョブとクローンジョブを停止する必要があります。</block>
-  <block id="10344402be0db5fed4bdb763360d91a4" category="list-text">データベースサイズがテラバイト（TB）単位の場合、リストア処理がタイムアウトすることがあります。</block>
-  <block id="b4681b9eaef5652378ef9426e99a8f63" category="paragraph">次のコマンドを実行して、 SnapCenter サーバの RESTTimeout パラメータの値を 20000000ms に増やす必要があります。 Set-SmConfigSettings -Agent -configSettings @ ｛ "RESTTimeout" = "20000000" ｝ 。データベースのサイズに応じてタイムアウト値を変更でき、設定可能な最大値は86400000ミリ秒です。</block>
-  <block id="67758aec18021f6235b6a5ed9330f493" category="paragraph">データベースをオンラインにしたままリストアする場合は、リストアページでオンラインリストアオプションを有効にする必要があります。</block>
   <block id="7bd2019ba682b552d23b81c38e266cb4" category="summary">Plug-in for SQL Serverは、Windowsホスト上でMicrosoft SQL Serverと統合され、ストレージシステム上でNetApp Snapshotテクノロジと統合されます。Plug-in for SQL Server を操作するには、 SnapCenter インターフェイスを使用します。</block>
   <block id="124dafa39d6abec3cd14b880f87c4178" category="paragraph">Plug-in for SQL Server の主な機能は次のとおりです。</block>
   <block id="fe83f9df83b3aa96b52b9e5a120baa6d" category="list-text">* SnapCenter * による統一されたグラフィカル・ユーザー・インターフェイス</block>
@@ -9994,7 +9983,6 @@
   <block id="5cc2c9cf723f9c030ee0935b1337ded5" category="list-text"><block ref="5cc2c9cf723f9c030ee0935b1337ded5" category="inline-link-macro-rx"></block></block>
   <block id="a1d8dea10cdab017f6a1c2d770f6be65" category="list-text">SUSE Linux Enterprise Server (SLES) 15 SP7</block>
   <block id="c91e8c6763a921eb764580dc26d685d1" category="admonition">SnapCenterリポジトリがインストールされているドライブと同じドライブにSnapCenter Serverがある場合は、15 GBを使用することを推奨します。</block>
-  <block id="5547b25f8a3b9fbac53f2af4ca70e69a" category="list-text">ASP.NET Core Runtime 10.0.10 Hosting Bundle（またはそれ以降のバージョン）</block>
   <block id="f215a2665aa7af927ef956b65cff8d31" category="list-text">PowerShell 7.6.4（以降）</block>
   <block id="b2ee912b91d69b435159c7c3f6df7f5f" category="cell">数値</block>
   <block id="c5381dc540506dbb210e2d300554e4cd" category="cell">ファイアウォール</block>
@@ -10245,4 +10233,28 @@
   <block id="c9fd4d77bd3a24e6cb696e04175300d4" category="list-text">プラグインのアップグレードには、ターゲットのSnapCenterリリースでサポートされているJavaバージョンを使用してください。コンポーネントのみのアップグレードには、インストール済みのリリースでサポートされているJavaバージョンを使用してください。SnapCenter 6.2.1以降ではJava 17が必要です。SnapCenter 6.2以前ではJava 11が必要です。</block>
   <block id="6e4038762f1e57c2f59337c54c7ec629" category="list-text">サイトのインストールパスが<block ref="ad6569b575c0a3830082f4336038186a" prefix=" " category="inline-code"></block>と異なる場合は、実際のインストールパスを使用してください。</block>
   <block id="cdb508c5003a271ccfca09ba1d27ea95" category="sidebar">ホストを最新のSnapCenterバージョンにアップグレード</block>
+  <block id="d5fda164bdd74f6422bd307aaf09a590" category="list-text">ASP.NET Core ランタイム</block>
+  <block id="3d265b4e1eeef0ddf17881fa003b18cc" category="list-text">PowerShell</block>
+  <block id="5524407a6ed42e7fca75c6e044296db3" category="inline-xref">ASP.NET Core および PowerShell のサポート対象バージョン</block>
+  <block id="bd0e61db8a1759e4c4910bcbb6c3ffd1" category="paragraph">詳細については、<block ref="1b82811832923331cfe8cfc07ffcd8bc" category="inline-xref-macro-rx"></block>を参照してください。</block>
+  <block id="b4244340f0935c1a99a9f6b1a5c587ed" category="cell">*コンポーネント*</block>
+  <block id="fe27ea408a693211669696fca042a3c4" category="cell">*SnapCenter 6.2.3*</block>
+  <block id="d4f14f25a2c405a81b3456479f56a005" category="cell">*SnapCenter 6.2.2*</block>
+  <block id="7c531cd30451c6a958af5eebbfc25666" category="cell">*SnapCenter 6.2.1P1*</block>
+  <block id="8f3fec66ca081b2ca50f05e504f75772" category="cell">*SnapCenter 6.2*</block>
+  <block id="254f1f9e8a29d779f07d61bdbb3f1341" category="paragraph">ASP.NET Core</block>
+  <block id="4efc205dcb1de138f79fe6ab7c871314" category="paragraph">10.0.10 Hosting Bundle 以降（10.x のみ）</block>
+  <block id="1129628f3d9fc6836905b15527beb2ef" category="paragraph">10.0.7 ホスティングバンドル以降</block>
+  <block id="0955e9855c762fff21d3256c990b6a1f" category="paragraph">8.0.24 Hosting Bundle以降、9.0未満</block>
+  <block id="0f788687d96cef816fc62579513c0a5e" category="paragraph">8.0.12 Hosting Bundle以降、9.0未満</block>
+  <block id="cb4ba9828d3cc4d267f22d0340508ab6" category="summary">SQL Serverのステータス、スケジュールされたジョブ、タイムアウトなど、SnapCenter プラグイン for Microsoft SQL ServerのバックアップからSQL Serverデータベースをリストアするための要件を確認します。</block>
+  <block id="b59eb117a356ac95271af0a54c89eeed" category="paragraph">SnapCenter Plug-in for Microsoft SQL Server のバックアップから SQL Server データベースを正常にリストアするには、ターゲットの SQL Server インスタンスを準備し、競合する操作を無効にして、権限とストレージ アクセスを確認します。</block>
+  <block id="f399917df2e2cb48816c70152d626377" category="paragraph">AGバックアップの復元は、以下のいずれかの条件が満たされた場合に失敗します：</block>
+  <block id="c0880dc62be7d831c6de872758ff75db" category="list-text">RBACユーザーがプラグインをインストールし、管理者がAGバックアップをリストアしようとした場合</block>
+  <block id="7aff1b5ff43c1a7e9676619b1fb8ea75" category="list-text">管理者がプラグインをインストールし、RBACユーザーがAGバックアップを復元しようとした場合</block>
+  <block id="fa6c18691f3f627c3d40faf532d92dc8" category="list-text">Microsoftの更新プログラムKB2887595をインストールしておく必要があります。</block>
+  <block id="3880471fde49c20355634ff5c0e60a11" category="list-text">リソースグループまたはデータベースのバックアップを取っておく必要があります。</block>
+  <block id="730c164da42e1071da059ab05bd787a9" category="list-text">データベースのサイズがテラバイト（TB）単位の場合、リストア操作がタイムアウトする可能性があります。</block>
+  <block id="0d65e25d370b2623a9a608d32a4aef1d" category="paragraph">次のコマンドを実行して、SnapCenter ServerのRESTTimeoutパラメータの値を20000000 msに増やす必要があります：Set-SmConfigSettings -Agent -configSettings @{"RESTTimeout" = "20000000"}。タイムアウト値はデータベースのサイズに応じて変更でき、最大で86400000 msまで設定可能です。</block>
+  <block id="aa16059b6a0b035bda7d538530c0d923" category="paragraph">データベースがオンラインの状態で復元するには、復元ページでオンライン復元オプションを有効にしてください。</block>
 </blocks>
